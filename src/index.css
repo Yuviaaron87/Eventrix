@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --eventrix-purple: #6b21a8;
+  --eventrix-gold: #d4af37;
+}
+
+@theme {
+  --color-eventrix-purple: #6b21a8;
+  --color-eventrix-gold: #d4af37;
+}
+
+body {
+  @apply bg-white text-gray-900 font-sans;
+  scroll-behavior: smooth;
+}
+
+.parallax {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.gradient-overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(107,33,168,0.7) 100%);
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl rounded-2xl overflow-hidden;
+}
+
+.btn-primary {
+  @apply bg-purple-800 text-white px-8 py-3 rounded-full font-bold hover:bg-purple-900 transition-all duration-300 shadow-lg;
+}
+
+.btn-secondary {
+  @apply border-2 border-purple-800 text-purple-800 px-8 py-3 rounded-full font-bold hover:bg-purple-800 hover:text-white transition-all duration-300;
+}

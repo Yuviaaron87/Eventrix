@@ -1,0 +1,12 @@
+com\eventrix\controller\EventrixController.class
+com\eventrix\repository\BookingRepository.class
+com\eventrix\model\Contact.class
+com\eventrix\repository\GalleryRepository.class
+com\eventrix\config\DataSeeder.class
+com\eventrix\model\EventService.class
+com\eventrix\model\Booking.class
+com\eventrix\model\Gallery.class
+com\eventrix\repository\ContactRepository.class
+com\eventrix\service\EventrixService.class
+com\eventrix\EventrixApplication.class
+com\eventrix\repository\ServiceRepository.class
