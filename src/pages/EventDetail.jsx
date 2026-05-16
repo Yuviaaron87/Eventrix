@@ -15,7 +15,7 @@ const eventData = {
         id: 'ev_1',
         title: 'Wedding Planners',
         icon: Heart,
-        img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1000',
+        img: '/images/FW-_-SA-1621-scaled.jpg',
         description: 'Your dream wedding deserves perfection. Our expert planners handle every detail from the first consultation to the final dance.',
         services: [
             { title: 'CATERING SERVICES', icon: Utensils, desc: 'Exquisite multi-cuisine menus customized for your big day.' },
@@ -29,7 +29,7 @@ const eventData = {
         id: 'ev_2',
         title: 'Birthday Events',
         icon: PartyPopper,
-        img: 'https://images.unsplash.com/photo-1530103862676-fa8c9d34a689?auto=format&fit=crop&q=80&w=1000',
+        img: '/images/-5.jpg',
         description: 'From first birthdays to golden jubilees, we create joyful celebrations that reflect your personality.',
         services: [
             { title: 'DECORATION SERVICES', icon: Sparkles, desc: 'Fun and creative themes for all age groups.' },

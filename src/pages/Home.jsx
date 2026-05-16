@@ -184,8 +184,8 @@ const Home = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                         {[
-                            { id: 'ev_1', title: 'Wedding Planners', slug: 'wedding-planners', icon: Heart, img: 'https://img.freepik.com/free-photo/groom-bride-s-wedding-table-decorated-with-flowers-candles_23-21486449415.jpg' },
-                            { id: 'ev_2', title: 'Birthday Events', slug: 'birthday-events', icon: PartyPopper, img: 'https://images.unsplash.com/photo-1530103862676-fa8c9d34a689?auto=format&fit=crop&q=80&w=1000' },
+                            { id: 'ev_1', title: 'Wedding Planners', slug: 'wedding-planners', icon: Heart, img: '/images/FW-_-SA-1621-scaled.jpg' },
+                            { id: 'ev_2', title: 'Birthday Events', slug: 'birthday-events', icon: PartyPopper, img: '/images/-5.jpg' },
                             { id: 'ev_3', title: 'Corporate Events', slug: 'corporate-events', icon: Briefcase, img: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1000' },
                             { id: 'ev_4', title: 'College Events', slug: 'college-events', icon: GraduationCap, img: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=1000' },
                             { id: 'ev_5', title: 'Private Events', slug: 'private-events', icon: Users, img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=1000' },
@@ -205,7 +205,11 @@ const Home = () => {
                                             alt={event.title} 
                                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-purple-900 via-purple-900/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                                        <div className={`absolute inset-0 bg-gradient-to-t ${
+                                            event.slug === 'birthday-events' ? 'from-purple-900 via-yellow-500/20' : 
+                                            event.slug === 'wedding-planners' ? 'from-purple-900 via-pink-500/20' :
+                                            'from-purple-900 via-purple-900/40'
+                                        } to-transparent opacity-80 group-hover:opacity-90 transition-opacity`}></div>
                                     </div>
 
                                     <div className="relative flex-grow flex flex-col items-center justify-center p-6 text-white text-center">

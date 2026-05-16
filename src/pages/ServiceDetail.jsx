@@ -15,6 +15,9 @@ const ServiceDetail = () => {
     const [service, setService] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
+    const [selectedVendorName, setSelectedVendorName] = useState('');
+
     useEffect(() => {
         const loadService = async () => {
             try {
@@ -62,8 +65,8 @@ const ServiceDetail = () => {
         };
 
         addToCart(cartItem);
-        alert(`${vendor.name} has been added to your ${cartItem.title} plan!`);
-        navigate('/cart');
+        setSelectedVendorName(vendor.name);
+        setShowSuccessModal(true);
     };
 
     const parseVendors = (vendorsString) => {
@@ -341,6 +344,38 @@ const ServiceDetail = () => {
                     </div>
                 </div>
             </section>
+            {/* Success Modal */}
+            {showSuccessModal && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-purple-900/60 backdrop-blur-sm">
+                    <motion.div 
+                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        className="bg-white rounded-[3rem] p-10 max-w-lg w-full shadow-2xl text-center border-4 border-yellow-500"
+                    >
+                        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <CheckCircle className="text-green-600 w-12 h-12" />
+                        </div>
+                        <h3 className="text-3xl font-black text-purple-900 mb-2">Success!</h3>
+                        <p className="text-xl text-gray-600 mb-8 font-medium">
+                            <span className="text-purple-900 font-bold">{selectedVendorName}</span> has been added to your plan.
+                        </p>
+                        <div className="flex flex-col gap-4">
+                            <button 
+                                onClick={() => navigate('/cart')}
+                                className="w-full bg-purple-900 text-white font-black py-5 rounded-2xl text-xl shadow-lg hover:bg-purple-800 transition-all flex items-center justify-center gap-3"
+                            >
+                                <ShoppingCart className="w-6 h-6" /> Go to Cart
+                            </button>
+                            <button 
+                                onClick={() => navigate(`/events/${fromEvent}`)}
+                                className="w-full bg-yellow-500 text-purple-900 font-black py-5 rounded-2xl text-xl shadow-lg hover:bg-yellow-400 transition-all flex items-center justify-center gap-3"
+                            >
+                                <ArrowRight className="w-6 h-6" /> Select Another Service
+                            </button>
+                        </div>
+                    </motion.div>
+                </div>
+            )}
         </div>
     );
 };
